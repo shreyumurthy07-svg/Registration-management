@@ -1,0 +1,921 @@
+/* ==========================================================================
+   Online Student Registration Portal - Stylesheet
+   Theme: Clean Modern Academic Blue & White
+   ========================================================================== */
+
+:root {
+    --blue-900: #1e3a8a;
+    --blue-800: #1e40af;
+    --blue-700: #1d4ed8;
+    --blue-600: #2563eb;
+    --blue-500: #3b82f6;
+    --blue-100: #dbeafe;
+    --blue-50: #eff6ff;
+    --bg-page: #f0f6ff;
+    --surface-white: #ffffff;
+    --text-dark: #0f172a;
+    --text-body: #334155;
+    --text-muted: #64748b;
+    --border-light: #cbd5e1;
+    --border-soft: #e2e8f0;
+    --error-red: #dc2626;
+    --error-bg: #fef2f2;
+    --success-green: #15803d;
+    --success-bg: #f0fdf4;
+    --success-border: #bbf7d0;
+    --radius-lg: 16px;
+    --radius-md: 10px;
+    --shadow-card: 0 12px 32px rgba(30, 58, 138, 0.08);
+    --transition: all 0.2s ease;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    background-color: var(--bg-page);
+    background-image: radial-gradient(circle at top right, #dbeafe 0%, transparent 40%);
+    color: var(--text-body);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+
+.portal-header {
+    background: linear-gradient(135deg, var(--blue-900) 0%, var(--blue-600) 100%);
+    color: var(--surface-white);
+    padding: 2rem 1.25rem 3.5rem;
+    box-shadow: 0 4px 16px rgba(30, 58, 138, 0.18);
+}
+
+.header-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.portal-brand {
+    display: flex;
+    align-items: center;
+    gap: 1.15rem;
+}
+
+.portal-logo {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.portal-logo svg {
+    width: 30px;
+    height: 30px;
+    color: var(--surface-white);
+}
+
+.portal-header h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+}
+
+.portal-subtitle {
+    margin-top: 0.3rem;
+    font-size: 0.95rem;
+    color: #dbeafe;
+}
+
+/* ==========================================================================
+   Main Card Layout
+   ========================================================================== */
+
+.main-container {
+    width: 100%;
+    max-width: 900px;
+    margin: -2rem auto 2.5rem;
+    padding: 0 1.25rem;
+    flex: 1;
+}
+
+.form-card,
+.result-card,
+.notice-card {
+    background: var(--surface-white);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--blue-100);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+}
+
+.form-card {
+    padding: 2rem;
+}
+
+.card-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 2px solid var(--blue-50);
+    margin-bottom: 1.5rem;
+}
+
+.card-top-bar h2 {
+    color: var(--blue-900);
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.form-note {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-top: 0.25rem;
+}
+
+.badge-pill {
+    display: inline-block;
+    background: var(--blue-50);
+    color: var(--blue-700);
+    border: 1px solid var(--blue-100);
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   Alert Banner
+   ========================================================================== */
+
+.form-alert {
+    background: var(--error-bg);
+    color: var(--error-red);
+    border: 1px solid #fecaca;
+    border-left: 4px solid var(--error-red);
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-md);
+    font-size: 0.92rem;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+}
+
+/* ==========================================================================
+   Form Sections & Inputs
+   ========================================================================== */
+
+.form-section {
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.75rem;
+    background: #fcfdff;
+}
+
+.section-heading {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0 0.6rem;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--blue-900);
+}
+
+.step-badge {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--blue-600);
+    color: var(--surface-white);
+    font-size: 0.82rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem 1.35rem;
+    margin-top: 0.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.42rem;
+}
+
+.required-star {
+    color: var(--error-red);
+    font-weight: 700;
+}
+
+.optional-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--blue-700);
+    background: var(--blue-50);
+    border: 1px solid var(--blue-100);
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    margin-left: 0.35rem;
+    vertical-align: middle;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+select,
+textarea {
+    width: 100%;
+    padding: 0.68rem 0.9rem;
+    font-size: 0.95rem;
+    font-family: inherit;
+    color: var(--text-dark);
+    background: var(--surface-white);
+    border: 1.5px solid var(--border-light);
+    border-radius: var(--radius-md);
+    transition: var(--transition);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--blue-600);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 84px;
+}
+
+.field-hint {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 0.32rem;
+}
+
+/* Radio Button Cards for Gender */
+.radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.radio-card {
+    flex: 1 1 120px;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.65rem 0.95rem;
+    margin-bottom: 0;
+    background: var(--surface-white);
+    border: 1.5px solid var(--border-light);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-weight: 500;
+    color: var(--text-body);
+    transition: var(--transition);
+}
+
+.radio-card:hover {
+    border-color: var(--blue-500);
+    background: var(--blue-50);
+}
+
+.radio-card input[type="radio"] {
+    accent-color: var(--blue-600);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+.radio-card.selected,
+.radio-card:has(input[type="radio"]:checked) {
+    border-color: var(--blue-600);
+    background: var(--blue-50);
+    color: var(--blue-900);
+    font-weight: 600;
+}
+
+/* File Upload Box */
+.upload-box {
+    position: relative;
+    border: 2px dashed #93c5fd;
+    background: var(--blue-50);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    transition: var(--transition);
+}
+
+.upload-box:hover {
+    border-color: var(--blue-600);
+    background: #e8f1ff;
+}
+
+.upload-box input[type="file"] {
+    width: 100%;
+    font-size: 0.9rem;
+    color: var(--text-body);
+    cursor: pointer;
+    margin-bottom: 0.65rem;
+}
+
+.upload-box input[type="file"]::file-selector-button {
+    background: var(--blue-600);
+    color: var(--surface-white);
+    border: none;
+    padding: 0.45rem 0.9rem;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-right: 0.75rem;
+    transition: var(--transition);
+}
+
+.upload-box input[type="file"]::file-selector-button:hover {
+    background: var(--blue-700);
+}
+
+.upload-content {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.upload-preview-wrap img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--blue-600);
+    background: var(--surface-white);
+}
+
+.upload-title {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--blue-900);
+}
+
+.upload-subtitle {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+.btn-clear-file {
+    margin-left: auto;
+    background: var(--surface-white);
+    color: var(--error-red);
+    border: 1px solid #fecaca;
+    padding: 0.35rem 0.75rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-clear-file:hover {
+    background: var(--error-bg);
+}
+
+/* Validation Error States */
+.input-error {
+    border-color: var(--error-red) !important;
+    background-color: var(--error-bg) !important;
+}
+
+.input-error:focus {
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14) !important;
+}
+
+.radio-group.input-error {
+    padding: 0.4rem;
+    border-radius: var(--radius-md);
+    border: 1.5px solid var(--error-red);
+    background: var(--error-bg);
+}
+
+.error-message {
+    display: block;
+    min-height: 1.05rem;
+    margin-top: 0.3rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--error-red);
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+
+.form-actions,
+.result-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.9rem;
+    margin-top: 0.5rem;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.78rem 1.5rem;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--blue-600) 0%, var(--blue-700) 100%);
+    color: var(--surface-white);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--blue-700) 0%, var(--blue-900) 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(30, 58, 138, 0.28);
+}
+
+.btn-secondary {
+    background: var(--surface-white);
+    color: var(--blue-800);
+    border: 1.5px solid var(--blue-100);
+}
+
+.btn-secondary:hover {
+    background: var(--blue-50);
+    border-color: var(--blue-500);
+}
+
+/* ==========================================================================
+   Result Page & Student Profile Card (process.php)
+   ========================================================================== */
+
+.success-banner {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--success-bg);
+    border: 1px solid var(--success-border);
+    border-left: 5px solid var(--success-green);
+    border-radius: 12px;
+    padding: 1.15rem 1.35rem;
+    margin-bottom: 1.5rem;
+}
+
+.success-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--success-green);
+    color: var(--surface-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.success-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.success-banner h2 {
+    font-size: 1.2rem;
+    color: #14532d;
+    margin-bottom: 0.15rem;
+}
+
+.success-banner p {
+    font-size: 0.9rem;
+    color: #166534;
+}
+
+.profile-hero {
+    background: linear-gradient(135deg, var(--blue-900) 0%, var(--blue-600) 100%);
+    color: var(--surface-white);
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.profile-avatar {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 4px solid rgba(255, 255, 255, 0.9);
+    background: var(--blue-50);
+    color: var(--blue-900);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+.profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.avatar-initials {
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.profile-identity h3 {
+    font-size: 1.65rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.profile-meta {
+    margin-top: 0.55rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.meta-chip {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 0.28rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 600;
+}
+
+.profile-body {
+    padding: 1.75rem 2rem 2rem;
+}
+
+.info-block {
+    margin-bottom: 1.65rem;
+}
+
+.info-block:last-of-type {
+    margin-bottom: 0;
+}
+
+.info-block-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--blue-900);
+    padding-bottom: 0.55rem;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid var(--blue-50);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.info-block-title::before {
+    content: "";
+    width: 4px;
+    height: 18px;
+    background: var(--blue-600);
+    border-radius: 4px;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.detail-item {
+    background: #f8fbff;
+    border: 1px solid var(--blue-100);
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+}
+
+.detail-item.full-width {
+    grid-column: 1 / -1;
+}
+
+.detail-label {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    margin-bottom: 0.25rem;
+}
+
+.detail-value {
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    word-break: break-word;
+}
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 0.25rem;
+}
+
+.tag-chip {
+    background: var(--blue-50);
+    color: var(--blue-800);
+    border: 1px solid var(--blue-100);
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 600;
+}
+
+.muted-empty {
+    color: var(--text-muted);
+    font-weight: 400;
+    font-style: italic;
+}
+
+.result-actions {
+    padding: 1.25rem 2rem;
+    background: #f8fbff;
+    border-top: 1px solid var(--blue-100);
+    justify-content: space-between;
+}
+
+/* Error / Empty Notice Card */
+.notice-card {
+    padding: 2rem;
+}
+
+.notice-card h2 {
+    color: var(--blue-900);
+    margin-bottom: 0.6rem;
+}
+
+.notice-list {
+    margin: 1rem 0 1.5rem 1.25rem;
+    color: var(--error-red);
+}
+
+.notice-list li {
+    margin-bottom: 0.35rem;
+}
+
+/* API Key Mode & JSON Response Panel */
+.api-section {
+    background: #f8fbff;
+    border-style: dashed;
+    border-color: #93c5fd;
+}
+
+.api-input-row {
+    display: flex;
+    gap: 0.6rem;
+    align-items: stretch;
+}
+
+.api-input-row input {
+    flex: 1;
+}
+
+.btn-toggle-key {
+    background: var(--surface-white);
+    color: var(--blue-800);
+    border: 1.5px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 0 1rem;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-toggle-key:hover {
+    background: var(--blue-50);
+    border-color: var(--blue-500);
+}
+
+.btn-outline-blue {
+    background: var(--blue-50);
+    color: var(--blue-800);
+    border: 1.5px solid var(--blue-500);
+}
+
+.btn-outline-blue:hover {
+    background: var(--blue-100);
+    color: var(--blue-900);
+}
+
+.api-response-panel {
+    margin-top: 1.75rem;
+    border: 1px solid var(--blue-100);
+    border-radius: 12px;
+    background: #f8fbff;
+    padding: 1.25rem;
+}
+
+.api-response-panel.is-error {
+    background: var(--error-bg);
+    border-color: #fecaca;
+}
+
+.api-response-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.api-token-banner {
+    background: var(--success-bg);
+    color: #14532d;
+    border: 1px solid var(--success-border);
+    border-radius: 8px;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+
+.api-response-json {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 1rem;
+    border-radius: 10px;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.portal-footer {
+    text-align: center;
+    padding: 1.25rem;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--blue-100);
+    background: var(--surface-white);
+}
+
+/* ==========================================================================
+   Responsive Design (Tablet & Mobile)
+   ========================================================================== */
+
+@media (max-width: 720px) {
+    .portal-header {
+        padding: 1.5rem 1rem 3rem;
+    }
+
+    .portal-header h1 {
+        font-size: 1.4rem;
+    }
+
+    .form-card {
+        padding: 1.25rem;
+    }
+
+    .card-top-bar {
+        flex-direction: column;
+    }
+
+    .form-section {
+        padding: 1.15rem 1rem;
+    }
+
+    .form-grid,
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 1.5rem 1.25rem;
+    }
+
+    .profile-meta {
+        justify-content: center;
+    }
+
+    .profile-body {
+        padding: 1.25rem;
+    }
+
+    .form-actions,
+    .result-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .result-actions {
+        padding: 1.25rem;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}
+
+/* ==========================================================================
+   Print Styles (Clean Official Registration Profile Slip)
+   ========================================================================== */
+
+@media print {
+    body {
+        background: #ffffff;
+        background-image: none;
+    }
+
+    .portal-header {
+        background: #1e3a8a !important;
+        color: #ffffff !important;
+        padding: 1rem 1.25rem;
+        box-shadow: none;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .main-container {
+        margin: 1rem auto 0;
+        padding: 0;
+        max-width: 100%;
+    }
+
+    .result-card {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+    }
+
+    .profile-hero {
+        background: #1e3a8a !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .result-actions,
+    .portal-footer {
+        display: none !important;
+    }
+}

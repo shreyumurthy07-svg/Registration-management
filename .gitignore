@@ -1,0 +1,26 @@
+# Environment variables and API keys
+.env
+.env.*
+!.env.example
+*.env
+*.key
+*.pem
+*.p12
+*.pfx
+*secrets*
+*credentials*
+api_key*
+apikey*
+config.local.*
+
+# Uploaded student photos (user-generated runtime files)
+StudentRegistration/uploads/
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+.gemini/
+*.log

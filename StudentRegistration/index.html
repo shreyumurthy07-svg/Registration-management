@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Student Registration Portal</title>
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Top Portal Header -->
+    <header class="portal-header">
+        <div class="header-container">
+            <div class="portal-brand">
+                <div class="portal-logo" aria-hidden="true">
+                    <!-- Graduation Cap Icon -->
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                        <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1>Online Student Registration Portal</h1>
+                    <p class="portal-subtitle">Complete the student enrollment form accurately to generate your registration profile.</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Registration Container -->
+    <main class="main-container">
+        <section class="form-card" aria-labelledby="form-title">
+            <div class="card-top-bar">
+                <div>
+                    <h2 id="form-title">Student Registration Form</h2>
+                    <p class="form-note">Fields marked with <span class="required-star">*</span> are mandatory.</p>
+                </div>
+                <span class="badge-pill">Academic Enrollment</span>
+            </div>
+
+            <!-- Form Validation Alert Summary (hidden by default, shown via jQuery if errors exist) -->
+            <div id="form-alert" class="form-alert" role="alert" style="display: none;"></div>
+
+            <!-- Registration Form submitting via POST to process.php -->
+            <form id="registrationForm" action="process.php" method="POST" enctype="multipart/form-data">
+
+                <!-- ==================== SECTION 1: PERSONAL DETAILS ==================== -->
+                <fieldset class="form-section">
+                    <legend class="section-heading">
+                        <span class="step-badge">1</span>
+                        Personal Details
+                    </legend>
+
+                    <div class="form-grid">
+                        <!-- Full Name -->
+                        <div class="form-group">
+                            <label for="full_name">Full Name <span class="required-star">*</span></label>
+                            <input
+                                type="text"
+                                id="full_name"
+                                name="full_name"
+                                placeholder="e.g., Aarav Sharma"
+                                maxlength="100"
+                                autocomplete="name"
+                                required
+                            >
+                            <span class="error-message" id="full_name-error"></span>
+                        </div>
+
+                        <!-- Date of Birth -->
+                        <div class="form-group">
+                            <label for="dob">Date of Birth <span class="required-star">*</span></label>
+                            <input
+                                type="date"
+                                id="dob"
+                                name="dob"
+                                required
+                            >
+                            <span class="error-message" id="dob-error"></span>
+                        </div>
+
+                        <!-- Gender -->
+                        <div class="form-group full-width">
+                            <label>Gender <span class="required-star">*</span></label>
+                            <div class="radio-group" role="radiogroup" aria-label="Gender">
+                                <label class="radio-card">
+                                    <input type="radio" name="gender" value="Male">
+                                    <span>Male</span>
+                                </label>
+                                <label class="radio-card">
+                                    <input type="radio" name="gender" value="Female">
+                                    <span>Female</span>
+                                </label>
+                                <label class="radio-card">
+                                    <input type="radio" name="gender" value="Other">
+                                    <span>Other</span>
+                                </label>
+                            </div>
+                            <span class="error-message" id="gender-error"></span>
+                        </div>
+
+                        <!-- Email Address -->
+                        <div class="form-group">
+                            <label for="email">Email Address <span class="required-star">*</span></label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="e.g., aarav.sharma@college.edu"
+                                maxlength="120"
+                                autocomplete="email"
+                                required
+                            >
+                            <span class="error-message" id="email-error"></span>
+                        </div>
+
+                        <!-- Mobile Number -->
+                        <div class="form-group">
+                            <label for="mobile">Mobile Number <span class="required-star">*</span></label>
+                            <input
+                                type="tel"
+                                id="mobile"
+                                name="mobile"
+                                placeholder="e.g., 9876543210"
+                                maxlength="20"
+                                autocomplete="tel"
+                                required
+                            >
+                            <span class="field-hint">Enter a 10-digit mobile number (or with country code).</span>
+                            <span class="error-message" id="mobile-error"></span>
+                        </div>
+
+                        <!-- Address -->
+                        <div class="form-group full-width">
+                            <label for="address">Residential Address <span class="required-star">*</span></label>
+                            <textarea
+                                id="address"
+                                name="address"
+                                rows="3"
+                                placeholder="House No., Street, City, State, PIN Code"
+                                maxlength="350"
+                                autocomplete="street-address"
+                                required
+                            ></textarea>
+                            <span class="error-message" id="address-error"></span>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- ==================== SECTION 2: ACADEMIC DETAILS ==================== -->
+                <fieldset class="form-section">
+                    <legend class="section-heading">
+                        <span class="step-badge">2</span>
+                        Academic Details
+                    </legend>
+
+                    <div class="form-grid">
+                        <!-- USN / Registration Number -->
+                        <div class="form-group">
+                            <label for="usn">USN / Registration Number <span class="required-star">*</span></label>
+                            <input
+                                type="text"
+                                id="usn"
+                                name="usn"
+                                placeholder="e.g., 1MS23CS045"
+                                maxlength="25"
+                                required
+                            >
+                            <span class="error-message" id="usn-error"></span>
+                        </div>
+
+                        <!-- College Name -->
+                        <div class="form-group">
+                            <label for="college_name">College Name <span class="required-star">*</span></label>
+                            <input
+                                type="text"
+                                id="college_name"
+                                name="college_name"
+                                placeholder="e.g., National Institute of Technology"
+                                maxlength="150"
+                                required
+                            >
+                            <span class="error-message" id="college_name-error"></span>
+                        </div>
+
+                        <!-- Course -->
+                        <div class="form-group">
+                            <label for="course">Course <span class="required-star">*</span></label>
+                            <select id="course" name="course" required>
+                                <option value="">-- Select Course --</option>
+                                <option value="B.E. / B.Tech">B.E. / B.Tech</option>
+                                <option value="M.E. / M.Tech">M.E. / M.Tech</option>
+                                <option value="BCA">BCA</option>
+                                <option value="MCA">MCA</option>
+                                <option value="B.Sc">B.Sc</option>
+                                <option value="M.Sc">M.Sc</option>
+                                <option value="BBA">BBA</option>
+                                <option value="MBA">MBA</option>
+                                <option value="B.Com">B.Com</option>
+                                <option value="Diploma">Diploma</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <span class="error-message" id="course-error"></span>
+                        </div>
+
+                        <!-- Department -->
+                        <div class="form-group">
+                            <label for="department">Department <span class="required-star">*</span></label>
+                            <select id="department" name="department" required>
+                                <option value="">-- Select Department --</option>
+                                <option value="Computer Science &amp; Engineering">Computer Science &amp; Engineering</option>
+                                <option value="Information Science &amp; Engineering">Information Science &amp; Engineering</option>
+                                <option value="Artificial Intelligence &amp; Machine Learning">Artificial Intelligence &amp; Machine Learning</option>
+                                <option value="Data Science">Data Science</option>
+                                <option value="Electronics &amp; Communication Engineering">Electronics &amp; Communication Engineering</option>
+                                <option value="Electrical &amp; Electronics Engineering">Electrical &amp; Electronics Engineering</option>
+                                <option value="Mechanical Engineering">Mechanical Engineering</option>
+                                <option value="Civil Engineering">Civil Engineering</option>
+                                <option value="Biotechnology">Biotechnology</option>
+                                <option value="Computer Applications">Computer Applications</option>
+                                <option value="Management &amp; Commerce">Management &amp; Commerce</option>
+                                <option value="Science &amp; Humanities">Science &amp; Humanities</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <span class="error-message" id="department-error"></span>
+                        </div>
+
+                        <!-- Current Semester -->
+                        <div class="form-group">
+                            <label for="semester">Current Semester <span class="required-star">*</span></label>
+                            <select id="semester" name="semester" required>
+                                <option value="">-- Select Semester --</option>
+                                <option value="1st Semester">1st Semester</option>
+                                <option value="2nd Semester">2nd Semester</option>
+                                <option value="3rd Semester">3rd Semester</option>
+                                <option value="4th Semester">4th Semester</option>
+                                <option value="5th Semester">5th Semester</option>
+                                <option value="6th Semester">6th Semester</option>
+                                <option value="7th Semester">7th Semester</option>
+                                <option value="8th Semester">8th Semester</option>
+                            </select>
+                            <span class="error-message" id="semester-error"></span>
+                        </div>
+
+                        <!-- Academic Year -->
+                        <div class="form-group">
+                            <label for="academic_year">Academic Year <span class="required-star">*</span></label>
+                            <select id="academic_year" name="academic_year" required>
+                                <option value="">-- Select Academic Year --</option>
+                                <option value="2023-2024">2023-2024</option>
+                                <option value="2024-2025">2024-2025</option>
+                                <option value="2025-2026">2025-2026</option>
+                                <option value="2026-2027">2026-2027</option>
+                                <option value="2027-2028">2027-2028</option>
+                            </select>
+                            <span class="error-message" id="academic_year-error"></span>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- ==================== SECTION 3: ADDITIONAL DETAILS ==================== -->
+                <fieldset class="form-section">
+                    <legend class="section-heading">
+                        <span class="step-badge">3</span>
+                        Additional Details
+                    </legend>
+
+                    <div class="form-grid">
+                        <!-- Skills (Optional) -->
+                        <div class="form-group">
+                            <label for="skills">Skills <span class="optional-tag">Optional</span></label>
+                            <input
+                                type="text"
+                                id="skills"
+                                name="skills"
+                                placeholder="e.g., HTML, CSS, JavaScript, PHP, Python"
+                                maxlength="250"
+                            >
+                            <span class="field-hint">Separate multiple skills with commas.</span>
+                            <span class="error-message" id="skills-error"></span>
+                        </div>
+
+                        <!-- Hobbies (Optional) -->
+                        <div class="form-group">
+                            <label for="hobbies">Hobbies <span class="optional-tag">Optional</span></label>
+                            <input
+                                type="text"
+                                id="hobbies"
+                                name="hobbies"
+                                placeholder="e.g., Coding, Reading, Photography, Chess"
+                                maxlength="250"
+                            >
+                            <span class="field-hint">Separate multiple hobbies with commas.</span>
+                            <span class="error-message" id="hobbies-error"></span>
+                        </div>
+
+                        <!-- Profile Photo Upload (Optional) -->
+                        <div class="form-group full-width">
+                            <label for="profile_photo">Profile Photo Upload <span class="optional-tag">Optional</span></label>
+                            <div class="upload-box" id="upload-box">
+                                <input
+                                    type="file"
+                                    id="profile_photo"
+                                    name="profile_photo"
+                                    accept="image/jpeg,image/png,image/gif,image/webp"
+                                >
+                                <div class="upload-content">
+                                    <div class="upload-preview-wrap" id="photo-preview-wrap" style="display: none;">
+                                        <img id="photo-preview" src="#" alt="Selected profile preview">
+                                    </div>
+                                    <div class="upload-text">
+                                        <p class="upload-title" id="upload-filename">Choose a profile photo (JPG, PNG, GIF, or WEBP)</p>
+                                        <p class="upload-subtitle">Maximum file size: 2 MB</p>
+                                    </div>
+                                    <button type="button" class="btn-clear-file" id="clear-photo-btn" style="display: none;">Remove</button>
+                                </div>
+                            </div>
+                            <span class="error-message" id="profile_photo-error"></span>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- ==================== SECTION 4: API KEY AUTHENTICATION (OPTIONAL) ==================== -->
+                <fieldset class="form-section api-section">
+                    <legend class="section-heading">
+                        <span class="step-badge">4</span>
+                        API Key Mode <span class="optional-tag">Optional</span>
+                    </legend>
+
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label for="api_key">Portal API Key (<code>X-API-Key</code>)</label>
+                            <div class="api-input-row">
+                                <input
+                                    type="password"
+                                    id="api_key"
+                                    placeholder="Enter API key from your local .env file to test api.php"
+                                    autocomplete="off"
+                                >
+                                <button type="button" id="toggleApiKeyBtn" class="btn-toggle-key">Show</button>
+                            </div>
+                            <span class="field-hint">
+                                Only required when clicking <strong>Submit via API (JSON)</strong>. Set <code>REGISTRATION_API_KEY</code> in your local <code>.env</code> file (never committed to Git).
+                            </span>
+                            <span class="error-message" id="api_key-error"></span>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- ==================== FORM ACTIONS ==================== -->
+                <div class="form-actions">
+                    <button type="reset" id="resetBtn" class="btn btn-secondary">Clear Form</button>
+                    <button type="button" id="apiSubmitBtn" class="btn btn-outline-blue">
+                        <span>Submit via API (JSON)</span>
+                    </button>
+                    <button type="submit" id="submitBtn" class="btn btn-primary">
+                        <span>Submit Registration</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="5" y1="12" x2="19" y2="12"/>
+                            <polyline points="12 5 19 12 12 19"/>
+                        </svg>
+                    </button>
+                </div>
+
+            </form>
+
+            <!-- Live JSON API Response Box (shown when submitting via api.php) -->
+            <div id="api-response-panel" class="api-response-panel" style="display: none;" aria-live="polite">
+                <div class="api-response-header">
+                    <strong id="api-response-title">API Response</strong>
+                    <span id="api-response-status" class="badge-pill"></span>
+                </div>
+                <p id="api-token-banner" class="api-token-banner" style="display: none;"></p>
+                <pre id="api-response-json" class="api-response-json"></pre>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="portal-footer">
+        <p>&copy; 2026 Online Student Registration Portal &bull; Built with HTML5, CSS3, JavaScript, jQuery &amp; PHP</p>
+    </footer>
+
+    <!-- jQuery CDN (Required for jQuery form validation) -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Custom Validation & UI Script -->
+    <script src="script.js"></script>
+</body>
+</html>
