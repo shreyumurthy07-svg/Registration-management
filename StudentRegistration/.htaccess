@@ -1,0 +1,7 @@
+# Deny direct web access to dotfiles (.env, .env.example, .htaccess)
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Disable directory listing
+Options -Indexes

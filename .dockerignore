@@ -1,0 +1,16 @@
+.git
+.gitignore
+.env
+.env.*
+*.env
+*.key
+*.pem
+*.log
+.DS_Store
+Thumbs.db
+.vscode
+.idea
+.gemini
+README.md
+render.yaml
+StudentRegistration/uploads

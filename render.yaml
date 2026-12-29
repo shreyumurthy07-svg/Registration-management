@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: student-registration-portal
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: REGISTRATION_API_KEY
+        sync: false
